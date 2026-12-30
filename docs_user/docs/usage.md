@@ -1,5 +1,13 @@
 # Usage scenarios
 
+## Choosing a server port
+
+The Worker server needs a free TCP port on the node where it starts.
+If another job is already listening on the same port, the server cannot
+start. Wait for the other job to finish or pass a different available
+port to `wsub`, for example `wsub --port 5556 -t 1-100 -batch cfd.pbs -l nodes=8`.
+Use a port that the other nodes in the job can reach.
+
 ## Job arrays
 
 The user prepares a PBS script that calls a program, e.g.,
