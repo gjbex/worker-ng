@@ -5,6 +5,7 @@
 #include <boost/program_options.hpp>
 #include <boost/uuid/uuid_generators.hpp>
 #include <boost/uuid/uuid_io.hpp>
+#include <cerrno>
 #include <chrono>
 #include <fstream>
 #include <iostream>
@@ -121,6 +122,10 @@ int main(int argc, char* argv[]) {
     } catch (zmq::error_t& err) {
         BOOST_LOG_TRIVIAL(error) << "socket binding failed, " << err.what();
         std::cerr << "### error: socket can not bind to " << bind_str << std::endl;
+        if (err.num() == EADDRINUSE) {
+            std::cerr << "Choose another free port with --port or wait for the port to become available."
+                      << std::endl;
+        }
         worker::exit(worker::Error::socket);
     }
 
